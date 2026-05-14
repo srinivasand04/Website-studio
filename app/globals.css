@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Brand colours (unchanged across themes) ─── */
+:root {
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --gold-dim: #7a6228;
+}
+
+/* ─── Dark theme (default) ─── */
+:root,
+[data-theme="dark"] {
+  --bg:          #080808;
+  --bg-card:     #0f0f0f;
+  --bg-section:  #161616;
+  --bg-section2: #1e1e1e;
+  --text:        #f5f0e8;
+  --text-muted:  #888888;
+  --border:      rgba(201, 168, 76, 0.15);
+  --border-subtle: rgba(201, 168, 76, 0.08);
+  --shadow:      rgba(0, 0, 0, 0.5);
+  --glow:        rgba(201, 168, 76, 0.12);
+  --film-frame:  #1e1e1e;
+  --map-bg:      #0f0f0f;
+  --input-bg:    #161616;
+  --nav-blur:    rgba(8, 8, 8, 0.90);
+  --overlay:     rgba(8, 8, 8, 0.80);
+  --stats-bg:    #0f0f0f;
+}
+
+/* ─── Light Blue theme ─── */
+[data-theme="light"] {
+  --bg:          #eef3ff;     /* soft periwinkle blue page bg    */
+  --bg-card:     #e3ecff;     /* card surfaces                    */
+  --bg-section:  #d6e4ff;     /* alternate section                */
+  --bg-section2: #c8d9ff;     /* deeper section                   */
+  --text:        #0d1f40;     /* dark navy — maximum contrast     */
+  --text-muted:  #3d5a8a;     /* medium blue-grey                 */
+  --border:      rgba(79, 120, 220, 0.18);
+  --border-subtle: rgba(201, 168, 76, 0.25);
+  --shadow:      rgba(30, 60, 120, 0.12);
+  --glow:        rgba(79, 120, 220, 0.18);
+  --film-frame:  #cfdcff;
+  --map-bg:      #d6e4ff;
+  --input-bg:    #eef3ff;
+  --nav-blur:    rgba(220, 232, 255, 0.96);
+  --overlay:     rgba(180, 210, 255, 0.75);
+  --stats-bg:    #d6e4ff;
+}
+
+/* ─── Resets ─── */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  cursor: none;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-card); }
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ─── Selection ─── */
+::selection {
+  background: var(--gold-dim);
+  color: #fff;
+}
+
+/* ─── Theme utility classes ─── */
+.theme-bg          { background-color: var(--bg); }
+.theme-bg-card     { background-color: var(--bg-card); }
+.theme-bg-section  { background-color: var(--bg-section); }
+.theme-bg-section2 { background-color: var(--bg-section2); }
+.theme-text        { color: var(--text); }
+.theme-text-muted  { color: var(--text-muted); }
+.theme-border      { border-color: var(--border); }
+
+/* ─── Helpers ─── */
+.gold-border-left {
+  border-left: 3px solid var(--gold);
+  padding-left: 1rem;
+}
+
+.section-padding {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+/* ─── Grid overlay ─── */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+[data-theme="light"] .grid-overlay {
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+}
+
+/* ─── Film frame ─── */
+.film-frame {
+  border: 1px solid rgba(201,168,76,0.3);
+  background: var(--film-frame);
+}
+
+[data-theme="light"] .film-frame {
+  border-color: rgba(0,0,0,0.12);
+}
+
+/* ─── Nav underline ─── */
+.nav-link-underline { position: relative; }
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-link-underline:hover::after { width: 100%; }
+
+/* ─── Tech badge ─── */
+.tech-badge {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  font-family: var(--font-bebas);
+  letter-spacing: 0.08em;
+  transition: all 0.3s ease;
+}
+.tech-badge:hover {
+  background: rgba(201,168,76,0.1);
+  box-shadow: 0 0 15px rgba(201,168,76,0.3);
+}
+
+/* ─── Keyframes ─── */
+@keyframes filmScroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+.film-strip-scroll { animation: filmScroll 22s linear infinite; }
+
+@keyframes mapPulse {
+  0%   { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.map-pulse { animation: mapPulse 2s ease-out infinite; }
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50%       { transform: translateY(8px); opacity: 0.4; }
+}
+.scroll-indicator { animation: scrollBounce 2s ease-in-out infinite; }
+
+/* ─── Light theme: SVG icon stroke/fill inherits navy ─── */
+[data-theme="light"] svg { color: inherit; }
+
+/* ─── Light theme: gold outline text in hero ─── */
+[data-theme="light"] .hero-outline-text {
+  -webkit-text-stroke: 1.5px #c9a84c;
+}
+
+/* ─── Light theme: grid overlay uses blue tint ─── */
+[data-theme="light"] .grid-overlay {
+  background-image:
+    linear-gradient(rgba(79,120,220,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,120,220,0.06) 1px, transparent 1px);
+}
+
+/* ─── Light theme: film strip border ─── */
+[data-theme="light"] .film-frame {
+  border-color: rgba(79,120,220,0.25);
+}
+
+/* ─── Light theme: tech badge in blue ─── */
+[data-theme="light"] .tech-badge {
+  border-color: #3d6bc4;
+  color: #1a3a7a;
+}
+[data-theme="light"] .tech-badge:hover {
+  background: rgba(79,120,220,0.12);
+  box-shadow: 0 0 15px rgba(79,120,220,0.25);
+}
+
+/* ─── Light theme: nav underline gold ─── */
+[data-theme="light"] .nav-link-underline::after {
+  background: #c9a84c;
+}
+
+/* ─── Mobile base fixes ─── */
+@media (max-width: 640px) {
+  .hero-title-main  { font-size: clamp(4rem, 18vw, 7rem) !important; }
+  .section-padding  { padding-top: 4rem; padding-bottom: 4rem; }
+}
+
+/* ─── Responsive cursor ─── */
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto; }
+}
+
+/* ─── Smooth theme transition on all elements ─── */
+*, *::before, *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+/* but NOT transforms, opacity, width, etc. — reset those */
+button, a, [class*="hover"] {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+              color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease,
+              opacity 0.3s ease;
+}
